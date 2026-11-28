@@ -1,5 +1,13 @@
 # POTIFY Roots Agent Gateway
 
+## Find your way in
+
+| If you are… | Start here | Try this |
+| --- | --- | --- |
+| An agent developer | [Use the MCP tool](#use-the-mcp-tool) | Call the read-only preview using a public address. |
+| An API developer | [Use the REST endpoint](#use-the-rest-endpoint) | Review the gross estimate and its limits. |
+| A security reviewer | [Read the payment experiment](#payment-experiment) | Inspect the disabled-by-default devnet flow; settlement is unproven. |
+
 [Complete tracked tree](docs/DIRECTORY.md) · [Whitepaper](docs/WHITEPAPER.md) · [Marketing and sales plan](docs/MARKETING.md) · [Source revisions](docs/SOURCES.md)
 
 An agent supplies a public Solana address to receive a read-only estimate of rent in eligible empty token accounts. The HTTP and MCP summary both report gross lamports before fees. See the source revision notes for the exact Reclaim scanner behind the estimate.
