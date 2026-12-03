@@ -4,13 +4,26 @@
 
 | If you are… | Start here | Try this |
 | --- | --- | --- |
-| An agent developer | [Use the MCP tool](#use-the-mcp-tool) | Call the read-only preview using a public address. |
+| An agent developer | [Try the offline preview](#try-the-offline-preview) | See how the MCP tool summarizes three synthetic accounts. |
 | An API developer | [Use the REST endpoint](#use-the-rest-endpoint) | Review the gross estimate and its limits. |
 | A security reviewer | [Read the payment experiment](#payment-experiment) | Inspect the disabled-by-default devnet flow; settlement is unproven. |
 
 [Complete tracked tree](docs/DIRECTORY.md) · [Whitepaper](docs/WHITEPAPER.md) · [Marketing and sales plan](docs/MARKETING.md) · [Source revisions](docs/SOURCES.md)
 
 An agent supplies a public Solana address to receive a read-only estimate of rent in eligible empty token accounts. The HTTP and MCP summary both report gross lamports before fees. See the source revision notes for the exact Reclaim scanner behind the estimate.
+
+## Try the offline preview
+
+The [gateway fixture](test/gateway.test.ts) supplies three synthetic token accounts to the same preview code used by REST and MCP. Two qualify as candidates. The third is marked frozen. The fixture checks this excerpt from the public response:
+
+```json
+{
+  "candidateCount": 2,
+  "estimatedGrossLamports": "3002280"
+}
+```
+
+The two eligible balances are 1,488,440 and 1,513,840 lamports. Their sum is a gross estimate before fees. To reproduce it, install the dependencies with `npm ci` and run `npm test`. The gateway tests use a local test server and synthetic account data. [See the MCP call](#use-the-mcp-tool) for the live interface.
 
 ## Run locally
 
